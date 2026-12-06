@@ -402,34 +402,65 @@
       <div class="badge">補</div>
       <h2>投稿の補足まとめ</h2>
     </div>
-    <p class="section-desc">キャプションに書ききれなかった細かい条件・手順は、ここに追記していくよ。</p>
+    <p class="section-desc">キャプションに書ききれなかった細かい条件・手順は、ここに追記していくよ。サムネをタップしてね。</p>
     <style>
-    .memo-post{margin-bottom:10px;}
-    .memo-post h3{font-size:1rem;margin:0 0 4px;}
-    .memo-group{font-size:0.82rem;font-weight:700;color:var(--accent-deep);margin:16px 0 8px;}
-    .memo-item{border-top:1px solid var(--line);padding:9px 0;}
-    .memo-item summary{cursor:pointer;font-size:0.88rem;font-weight:700;}
-    .memo-item summary small{display:block;font-weight:400;font-size:0.74rem;color:var(--ink-soft);}
-    .memo-item ul,.memo-tips{font-size:0.82rem;margin:8px 0 0;padding-left:1.2em;}
-    .memo-item a{color:var(--accent-deep);}
+    .thumbs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px;-webkit-overflow-scrolling:touch;}
+    .thumb{flex:0 0 56%;max-width:220px;aspect-ratio:4/5;position:relative;display:block;overflow:hidden;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);scroll-snap-align:start;text-decoration:none;background:var(--paper);}
+    .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .thumb-date{position:absolute;left:12px;bottom:12px;z-index:1;font-size:0.66rem;font-weight:700;background:var(--accent);color:#fff;padding:2px 9px;border-radius:999px;}
+    .thumb-hint{font-size:0.78rem;color:var(--ink-soft);margin:2px 0 0;}
+    .post-modal{display:none;position:fixed;inset:0;z-index:50;align-items:flex-end;justify-content:center;}
+    .post-modal:target{display:flex;}
+    .modal-bg{position:absolute;inset:0;background:rgba(40,25,22,0.6);}
+    .sheet{position:relative;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:var(--paper);border-radius:20px 20px 0 0;padding:14px 18px 32px;box-shadow:0 -10px 30px -10px rgba(0,0,0,0.4);}
+    .modal-close{position:sticky;top:0;display:block;width:max-content;margin:0 0 8px auto;z-index:2;text-decoration:none;font-size:0.8rem;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);}
+    .sheet h3{font-size:1.05rem;margin:0 0 10px;}
+    .cap{font-size:0.86rem;line-height:1.85;}
+    .cap p{margin:0;}
+    .cap-h{font-weight:700;color:var(--accent-deep);margin-top:18px !important;}
+    .memo-item{border-top:1px solid var(--line);padding:10px 0;}
+    .memo-item summary{cursor:pointer;font-size:0.92rem;font-weight:700;line-height:1.5;}
+    .memo-item summary small{display:block;font-weight:400;font-size:0.76rem;color:var(--ink-soft);}
+    .cap-body{margin-top:8px;}
+    .cap-body p+p{margin-top:6px !important;}
+    .cap a{color:var(--accent-deep);}
+    .cap-note{font-size:0.74rem;color:var(--ink-soft);margin-top:18px !important;}
     </style>
-    <div class="memo-card memo-post">
-      <h3>併給OKの給付型奨学金14選（画像の5～14）</h3>
-      <p class="section-desc" style="margin:0;">2026/12/5時点の公式サイトの情報を基に作成。「前回」「例年」の時期や条件は変わる場合があるよ。名前をタップすると開くよ。</p>
-      <div class="memo-group">次に狙いたい6つ（5～10）</div>
-      <details class="memo-item"><summary>5．本庄国際奨学財団（高校生）<small>1月中旬～3/31</small></summary><ul><li>月5万円・15名</li><li>対象：全日制の国公立高校1年、高専1年。評定4.5以上</li><li>世帯収入：概ね800万円以下、または社会的養護</li><li>期間：高2から高校卒業まで（国公立大学へ進学した場合はその卒業まで）</li><li>併給：他の奨学金と重複して受け取ってOK</li><li>募集開始日はページと要項で1/12と1/13の違いがあるので確認してね</li><li><a href="https://www.hisf.or.jp/scholarship/high-school/" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <details class="memo-item"><summary>6．三菱UFJ信託奨学財団<small>例年3月中旬～5月下旬</small></summary><ul><li>大学生は月7万円、大学院生は月9万円</li><li>対象：指定大学の学部2年以上と大学院生。大学の推薦が必要</li><li>所得：父母の年収合計1,000万円未満</li><li>併給：可能。相手の団体にも確認してね</li><li><a href="https://www.scholarship.or.jp/program/contents/application.html" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <details class="memo-item"><summary>7．G-7奨学財団<small>前回4/1～4/20</small></summary><ul><li>年の上限120万円・110件程度。毎年続けて申請できる</li><li>対象：大学生・大学院生。成績の基準あり</li><li>所得：所得額の基準表あり</li><li>併給：併用・併願OK。支給額を調整する場合あり</li><li><a href="https://g-7foundation.or.jp/syougaku.html" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <details class="memo-item"><summary>8．Sky大浦ICT奨学財団<small>前回5/1～6/30</small></summary><ul><li>年200万円・最短修学年限・約30名</li><li>対象：指定12大学でICT分野を志望する30歳以下</li><li>所得：家族の所得合計800万円以下</li><li>併給：他の奨学金を受けていてもOK。相手が認めない場合あり</li><li><a href="https://www.sky-foundation.or.jp/scholarship/" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <details class="memo-item"><summary>9．新日本奨学会<small>例年4月下旬ごろ提出</small></summary><ul><li>学部は月5万円、修士は月6.5万円（支給期間は要確認）</li><li>対象：指定9大学の学部3・4年と修士</li><li>併給：他団体の給付型・貸与型を受ける場合もOK</li><li><a href="https://shinnihon-shougakukai.or.jp/?page_id=18" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <details class="memo-item"><summary>10．地域育成財団<small>前回6/30締切</small></summary><ul><li>月5万円（年60万円）・最長6年・50名程度</li><li>対象：短大・専修学校・大学・大学院。地域活動の経験や意欲がある人</li><li>所得制限なし（選考基準の一つ）</li><li>併給：自治体・国（JASSO）・他団体との併願と併給OK</li><li><a href="https://chiiki-ikusei.com/scheduled" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <div class="memo-group">2027年度分は締切（11～14）</div>
-      <details class="memo-item"><summary>11．DAISO財団<small>前回8/15～10/15</small></summary><ul><li>月5万円・最長4年・約55名</li><li>対象：2027年4月に4年制大学へ入学する人</li><li>所得制限なし（支援の必要性は選考で考慮）</li><li>併給：国の給付型（JASSO）を含む他の奨学金と併用OK</li><li><a href="https://daiso-zaidan.or.jp/recruiting/" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <details class="memo-item"><summary>12．コカ・コーラ教育・環境財団<small>前回9/1～10/31</small></summary><ul><li>月2万円・最短修業年限・20人</li><li>対象：新大学1年生（高3で応募）。支援が必要な人</li><li>併給：他の奨学金と併用OK</li><li>併用できない奨学金を理由に辞退すると返還になる場合あり</li><li><a href="https://www.cocacola-zaidan.jp/edu-support/scholarship01.html" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <details class="memo-item"><summary>13．電通育英会<small>前回6/30締切</small></summary><ul><li>月8万円・最長4年＋入学一時金30万円・100名程度</li><li>対象：対象の国公立高校の3年生で指定大学へ進学する人。評定4.0以上</li><li>所得：住民税の課税所得350万円未満相当</li><li>併給：国の奨学金（JASSOの給付・貸与）はOK。他の給付型はほとんど不可</li><li><a href="https://www.dentsu-ikueikai.or.jp/scholarship/" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <details class="memo-item"><summary>14．Z会奨学金<small>前回5/31締切</small></summary><ul><li>月12万円・4年・3名</li><li>対象：指定15大学を目指す高校3年生。評定4.5以上</li><li>所得：給与の世帯は年収600万円未満。ほかに資産の条件あり</li><li>併給：国の給付型（JASSO）はOK。他の奨学金は併願OK・一緒の受け取りは不可</li><li><a href="https://www.zkai.co.jp/home/scholarship/" target="_blank" rel="noopener">公式サイトを見る</a></li></ul></details>
-      <div class="memo-group">併給の確認ポイント</div>
-      <ul class="memo-tips"><li>併給は、相手の奨学金もOKな場合だけ</li><li>今受けている奨学金と応募先の募集要項で、併給OKかを確認してね（「併給」「併用」の欄を探してみてね）</li><li>迷ったら学校の奨学金窓口に相談してね</li><li>画像の△は、国の給付型（JASSO）と併給できるか名指しがないもの</li><li>キーエンス財団と似鳥国際奨学財団は、国の給付型と併給できない</li><li>今の高2の子がいる家庭は、来年の春～秋に11～14の募集を確認してね</li></ul>
+    <div class="thumbs">
+      <a class="thumb" href="#post-heiyu" aria-label="併給OK！給付型奨学金14選の補足を開く">
+        <img src="images/posts/heiyu-thumb.jpg" alt="併給OK！給付型奨学金14選の補足" loading="lazy">
+        <span class="thumb-date">2026-12-06</span>
+      </a>
+    </div>
+    <p class="thumb-hint">👆サムネをタップすると、補足が開くよ。</p>
+    <div class="post-modal" id="post-heiyu" role="dialog" aria-label="併給OK！給付型奨学金14選の補足">
+      <a class="modal-bg" href="#memo" aria-label="閉じる"></a>
+      <div class="sheet">
+        <a class="modal-close" href="#memo">✕ 閉じる</a>
+        <h3>併給OK！給付型奨学金14選の補足（画像の5～14）</h3>
+        <p class="thumb-hint" style="margin:0 0 4px;">2026/12/5時点の公式サイトの情報を基に作成。「前回」「例年」の時期や条件は変わる場合があるよ。財団名をタップすると、詳細と公式サイトのリンクが開くよ。</p>
+        <div class="cap">
+<p class="cap-h">【次に狙いたい6つ】</p>
+<details class="memo-item"><summary>5．本庄国際奨学財団（高校生）<small>1月中旬～3/31</small></summary><div class="cap-body"><p>・月5万円・15名<br>・国公立の高1・高専1年で、評定4.5以上<br>・世帯収入は概ね800万円以下、または社会的養護<br>・高2から高校卒業まで（国公立大へ進学なら大学卒業まで）<br>→他の奨学金と重複して受け取れるよ<br>→開始日がページと要項で1/12と1/13の違いあり</p><p><a href="https://www.hisf.or.jp/scholarship/high-school/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>6．三菱UFJ信託奨学財団<small>例年3月中旬～5月下旬</small></summary><div class="cap-body"><p>・大学生は月7万円、大学院生は月9万円<br>・指定大学の学部2年以上・大学院生（大学の推薦が必要）<br>・父母の年収合計1,000万円未満<br>→併給は可能。相手の団体にも確認してね</p><p><a href="https://www.scholarship.or.jp/program/contents/application.html" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>7．G-7奨学財団<small>前回4/1～4/20</small></summary><div class="cap-body"><p>・年の上限120万円・110件程度（毎年続けて申請できる）<br>・大学生・大学院生で、成績の基準あり<br>・所得額の基準表あり<br>→併用・併願OK。支給額を調整する場合あり</p><p><a href="https://g-7foundation.or.jp/syougaku.html" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>8．Sky大浦ICT奨学財団<small>前回5/1～6/30</small></summary><div class="cap-body"><p>・年200万円・最短修学年限・約30名<br>・指定12大学でICT分野を志望する30歳以下<br>・家族の所得合計800万円以下<br>→他の奨学金を受けていてもOK。相手が認めない場合あり</p><p><a href="https://www.sky-foundation.or.jp/scholarship/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>9．新日本奨学会<small>例年4月下旬ごろ提出</small></summary><div class="cap-body"><p>・学部は月5万円、修士は月6.5万円（支給期間は要確認）<br>・指定9大学の学部3・4年と修士<br>→他団体の給付型・貸与型を受ける場合もOK</p><p><a href="https://shinnihon-shougakukai.or.jp/?page_id=18" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>10．地域育成財団<small>前回6/30締切</small></summary><div class="cap-body"><p>・月5万円（年60万円）・最長6年・50名程度<br>・短大・専修学校・大学・大学院で、地域活動の経験や意欲のある人<br>・所得制限なし（選考基準の一つ）<br>→自治体・国（JASSO）・他団体との併願と併給OK</p><p><a href="https://chiiki-ikusei.com/scheduled" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<p class="cap-h">【2027年度分は締切（次回チェック用）】</p>
+<details class="memo-item"><summary>11．DAISO財団<small>前回8/15～10/15</small></summary><div class="cap-body"><p>・月5万円・最長4年・約55名<br>・2027年4月に4年制大学へ入学する人<br>・所得制限なし（支援の必要性は選考で考慮）<br>→国の給付型（JASSO）を含む他の奨学金と併用OK</p><p><a href="https://daiso-zaidan.or.jp/recruiting/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>12．コカ・コーラ教育・環境財団<small>前回9/1～10/31</small></summary><div class="cap-body"><p>・月2万円・最短修業年限・20人<br>・新大学1年生（高3で応募）で、支援が必要な人<br>→他の奨学金と併用OK<br>→併用できない奨学金を理由に辞退すると返還になる場合あり</p><p><a href="https://www.cocacola-zaidan.jp/edu-support/scholarship01.html" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>13．電通育英会<small>前回6/30締切</small></summary><div class="cap-body"><p>・月8万円・最長4年＋入学一時金30万円・100名程度<br>・対象の国公立高校の3年生で、指定大学へ進学する人（評定4.0以上）<br>・住民税の課税所得350万円未満相当<br>→国の奨学金（JASSOの給付・貸与）はOK。他の給付型はほとんど不可</p><p><a href="https://www.dentsu-ikueikai.or.jp/scholarship/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>14．Z会奨学金<small>前回5/31締切</small></summary><div class="cap-body"><p>・月12万円・4年・3名<br>・指定15大学を目指す高校3年生（評定4.5以上）<br>・給与の世帯は年収600万円未満。ほかに資産の条件あり<br>→国の給付型（JASSO）はOK。他の奨学金は併願OK・一緒の受け取りは不可</p><p><a href="https://www.zkai.co.jp/home/scholarship/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<p class="cap-h">【併給の確認ポイント】</p>
+<p>✅今の奨学金が併給OKか<br>✅応募先が併給OKか<br>→募集要項の「併給・併用」欄を見てね<br>✅迷ったら学校の奨学金窓口に相談</p>
+<p class="cap-h">⚠️注意点⚠️</p>
+<p>1.相手の奨学金が併給NGなら一緒に受け取れない<br>2.画像の△は、国の給付型（JASSO）と併給できるか名指しがないもの<br>3.キーエンス財団と似鳥国際奨学財団は、国の給付型と併給できない</p>
+<p class="cap-h">🚨ここ重要🚨</p>
+<p>「前回」「例年」の日程や条件は変わる場合があるよ<br>今の高2の子がいる家庭は、来年の春～秋に⑤～⑭の募集を確認してね<br>応募前に公式の募集要項で確認してね</p>
+<p class="cap-note">※2026/12/5時点の公式サイトの情報を基に作成</p>
+</div>
+      </div>
     </div>
   </section>
 
