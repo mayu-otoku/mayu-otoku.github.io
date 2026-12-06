@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>まゆのお得クリップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light;box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  *{box-sizing:border-box;}
+  img{max-width:100%;}
+
+  /* palette: warm blush cream ground, plum-rose accent, gold-cream tag fill — a softer, rounder cousin of the reference's olive notebook look */
+  /* type: Shippori Mincho (display serif) for headings, Zen Maru Gothic (rounded) for body, Yomogi (handwriting) for hand-noted tags */
+  /* layout: single-column mobile scroll — hero → jump chips → service cards → memo log → follow card, all inside a bordered "notebook page" */
+  :root{
+    --bg:#FBF1E9;
+    --paper:#FFFDF9;
+    --ink:#4A3831;
+    --ink-soft:#8A7468;
+    --accent:#B85C6B;
+    --accent-deep:#934352;
+    --accent-tint:#F3DCD1;
+    --gold:#C79A4B;
+    --gold-tint:#F5E7C8;
+    --line:#E6D3C2;
+    --veil:rgba(255,253,249,0.74);
+    --shadow:0 10px 24px -14px rgba(90,50,40,0.35);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#241C18;
+      --paper:#2E2521;
+      --ink:#F1E4DA;
+      --ink-soft:#C4AC9D;
+      --accent:#E08B96;
+      --accent-deep:#F0AFB6;
+      --accent-tint:#4A2E31;
+      --gold:#E0BD75;
+      --gold-tint:#463A26;
+      --line:#4A3B33;
+      --veil:rgba(46,37,33,0.72);
+      --shadow:0 10px 24px -14px rgba(0,0,0,0.55);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#241C18;
+    --paper:#2E2521;
+    --ink:#F1E4DA;
+    --ink-soft:#C4AC9D;
+    --accent:#E08B96;
+    --accent-deep:#F0AFB6;
+    --accent-tint:#4A2E31;
+    --gold:#E0BD75;
+    --gold-tint:#463A26;
+    --line:#4A3B33;
+    --veil:rgba(46,37,33,0.72);
+    --shadow:0 10px 24px -14px rgba(0,0,0,0.55);
+    color-scheme:dark;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+    line-height:1.75;
+    padding-inline:16px;
+    padding-block:28px;
+    padding-top:calc(28px + env(safe-area-inset-top,0px));
+    padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));
+  }
+  .wrap{max-width:480px;margin-inline:auto;}
+  h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;text-wrap:balance;margin:0;}
+  a{color:inherit;}
+
+  /* ---- hero ---- */
+  .hero{
+    background:var(--paper) url('images/hero-bg.svg') center/100% 100% no-repeat;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:28px 22px 22px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:50%;
+    margin:0 auto 14px;
+    background:linear-gradient(160deg,var(--accent-tint),var(--gold-tint));
+    border:2px solid var(--paper);
+    outline:2px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:34px;
+    overflow:hidden;
+  }
+  .avatar img{
+    width:100%;height:100%;object-fit:cover;
+  }
+  .hero-content{
+    background:var(--veil);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+    border-radius:16px;
+    padding:14px 14px 2px;
+  }
+  .eyebrow{
+    font-family:"Yomogi",cursive;
+    color:var(--accent-deep);
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+  }
+  .hero h1{font-size:1.7rem;font-weight:700;margin:6px 0 2px;}
+  .handle{color:var(--ink-soft);font-size:0.85rem;margin-bottom:14px;}
+  .tagline{
+    font-family:"Yomogi",cursive;
+    font-size:1.05rem;
+    color:var(--accent-deep);
+    margin:0 0 16px;
+  }
+  .stat-list{
+    list-style:none;margin:0 0 16px;padding:0;
+    display:flex;flex-direction:column;gap:8px;
+    text-align:left;
+  }
+  .stat-list li{
+    display:flex;gap:8px;align-items:flex-start;
+    font-size:0.86rem;color:var(--ink);
+  }
+  .stat-list li::before{content:"🌱";flex:none;}
+  .updated{
+    font-size:0.72rem;color:var(--ink-soft);
+    letter-spacing:0.04em;
+  }
+
+  /* ---- jump nav ---- */
+  .jump{
+    display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+    margin:20px 0;
+  }
+  .jump a{
+    text-decoration:none;
+    font-size:0.8rem;
+    padding:7px 16px;
+    border-radius:999px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    color:var(--ink);
+  }
+
+  /* ---- section headers ---- */
+  .section{margin-top:34px;}
+  .section-kicker{
+    font-family:"Yomogi",cursive;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .section-head{
+    display:flex;align-items:center;gap:10px;margin:2px 0 14px;
+  }
+  .section-head .badge{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--accent-tint);color:var(--accent-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.95rem;flex:none;
+  }
+  .section-head h2{font-size:1.15rem;}
+  .section-desc{
+    font-size:0.82rem;color:var(--ink-soft);
+    margin:0 0 16px;
+  }
+
+  /* ---- service cards ---- */
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+  }
+  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .mark{
+    width:38px;height:38px;border-radius:10px;
+    background:var(--gold-tint);color:var(--accent-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Shippori Mincho",serif;font-weight:700;font-size:0.95rem;
+    flex:none;
+    overflow:hidden;
+  }
+  .mark img{width:100%;height:100%;object-fit:contain;padding:4px;}
+  .mark-hafh{background:#6C4FE0;color:#FFFFFF;font-size:0.72rem;}
+  .card-title{font-weight:700;font-size:1rem;}
+  .tag{
+    display:inline-block;
+    font-size:0.68rem;
+    padding:2px 9px;
+    border-radius:999px;
+    background:var(--accent-tint);
+    color:var(--accent-deep);
+    margin-left:6px;
+    vertical-align:middle;
+  }
+  .tag-pr{
+    background:#D98FA2;
+    color:#fff;
+    font-weight:700;
+  }
+  .card p{font-size:0.85rem;margin:0 0 12px;color:var(--ink);}
+  .code-row{
+    display:flex;gap:8px;align-items:center;
+    background:var(--bg);
+    border:1px dashed var(--line);
+    border-radius:10px;
+    padding:9px 12px;
+    margin-bottom:12px;
+  }
+  .code-label{font-size:0.68rem;color:var(--ink-soft);white-space:nowrap;}
+  .code-value{
+    font-family:monospace;font-size:0.95rem;font-weight:700;
+    letter-spacing:0.03em;flex:1;min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .copy-btn{
+    font-size:0.72rem;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:8px;
+    padding:5px 10px;
+    cursor:pointer;
+    flex:none;
+    font-family:inherit;
+  }
+  .copy-btn:active{transform:scale(0.97);}
+  .copy-btn[data-copied="1"]{
+    background:var(--accent);color:#fff;border-color:var(--accent);
+  }
+  .cta{
+    display:block;text-align:center;text-decoration:none;
+    background:#D98FA2;color:#fff;
+    font-weight:700;font-size:0.88rem;
+    padding:11px;border-radius:10px;
+  }
+  .cta:active{background:#C97A8F;}
+
+  /* ---- memo / log section ---- */
+  .memo-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    box-shadow:var(--shadow);
+  }
+  .memo-empty{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:0.84rem;color:var(--ink-soft);
+  }
+  .memo-empty span:first-child{font-size:1.1rem;}
+
+  /* ---- disclosure ---- */
+  .disclosure{
+    font-size:0.72rem;color:var(--ink-soft);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    margin-top:16px;
+  }
+
+  /* ---- divider ---- */
+  .divider{
+    display:flex;align-items:center;gap:10px;
+    margin:34px 0 0;
+    color:var(--line);
+  }
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+  .divider span{
+    width:7px;height:7px;background:var(--gold);
+    transform:rotate(45deg);flex:none;
+  }
+
+  /* ---- follow ---- */
+  .follow-card{
+    display:flex;align-items:center;gap:14px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    text-decoration:none;
+    color:var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .follow-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:linear-gradient(145deg,var(--accent),var(--gold));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;flex:none;
+  }
+  .follow-text strong{display:block;font-size:0.95rem;}
+  .follow-text span{font-size:0.78rem;color:var(--ink-soft);}
+
+  footer{
+    text-align:center;
+    font-size:0.7rem;
+    color:var(--ink-soft);
+    margin-top:36px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="avatar"><img src="images/mayu-icon.webp" alt="まゆ"></div>
+    <div class="hero-content">
+      <div class="eyebrow">MAYU'S OTOKU CLIP</div>
+      <h1>まゆのお得クリップ</h1>
+      <div class="handle">@mayu_money55</div>
+      <p class="tagline">お金がないで夢を諦めない🌈</p>
+      <ul class="stat-list">
+        <li>ポイ活だけで40万円越え獲得</li>
+        <li>ポイ活で浮いたお💰をトーシに回す</li>
+        <li>50代・共働きママ。同じ悩みを通ってきた側から発信してます</li>
+      </ul>
+      <div class="updated">最終更新日：2026.09.29</div>
+    </div>
+  </section>
+
+  <nav class="jump">
+    <a href="#otoku">お得サービス</a>
+    <a href="#memo">投稿メモ</a>
+    <a href="#follow">フォロー</a>
+  </nav>
+
+  <section class="section" id="otoku">
+    <div class="section-kicker">Otoku List — 01</div>
+    <div class="section-head">
+      <div class="badge">得</div>
+      <h2>使ってみてよかったサービス</h2>
+    </div>
+    <p class="section-desc">私が実際に登録・愛用してるポイ活アプリだけ集めたよ。招待コード入れると特典もらえるから、よかったら使ってね💪</p>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="mark"><img src="images/moppy-icon.png" alt="モッピー"></div>
+        <div class="card-title">モッピー<span class="tag tag-pr">PR</span><span class="tag">招待コードあり</span></div>
+      </div>
+      <p>ポイ活の定番サイト。貯めたポイントは現金や他社ポイントに交換できるよ。まずはここから始める人が多いかも。</p>
+      <div class="code-row">
+        <span class="code-label">招待コード</span>
+        <span class="code-value" data-code="ym33A129">ym33A129</span>
+        <button class="copy-btn" type="button" data-copy="ym33A129">コピー</button>
+      </div>
+      <a class="cta" href="https://pc.moppy.jp/entry/invite.php?invite=ym33A129&amp;openExternalBrowser=1">登録はこちら →</a>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="mark">air</div>
+        <div class="card-title">エアウォレット<span class="tag tag-pr">PR</span><span class="tag">招待コードあり</span></div>
+      </div>
+      <p>チャージ・支払い・送金・出金が無料でできるアプリ。私も普段使いしてる、財布代わりの一つ。</p>
+      <div class="code-row">
+        <span class="code-label">招待コード</span>
+        <span class="code-value" data-code="ygcm2ky">ygcm2ky</span>
+        <button class="copy-btn" type="button" data-copy="ygcm2ky">コピー</button>
+      </div>
+      <a class="cta" href="https://coinplus.go.link/jH372">アプリをDL →</a>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="mark mark-hafh">HafH</div>
+        <div class="card-title">HafH<span class="tag tag-pr">PR</span><span class="tag">招待コードあり</span></div>
+      </div>
+      <p>全国・海外の宿に定額で泊まれる旅のサブスク。旅行好きな私が実際に使ってるお気に入り。</p>
+      <div class="code-row">
+        <span class="code-label">招待コード</span>
+        <span class="code-value" data-code="KAXDHT">KAXDHT</span>
+        <button class="copy-btn" type="button" data-copy="KAXDHT">コピー</button>
+      </div>
+      <a class="cta" href="https://www.hafh.com/invite/KAXDHT?openExternalBrowser=1">登録はこちら →</a>
+    </article>
+
+    <p class="disclosure">※招待コードで登録すると、私にも特典が入る場合があるよ。特典の条件・金額は変わることがあるので、申し込み前に各公式ページで最新情報を確認してね。</p>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <section class="section" id="memo">
+    <div class="section-kicker">Memo — 02</div>
+    <div class="section-head">
+      <div class="badge">補</div>
+      <h2>投稿の補足まとめ</h2>
+    </div>
+    <p class="section-desc">キャプションに書ききれなかった細かい条件・手順は、これからここに追記していくよ。</p>
+    <div class="memo-card">
+      <div class="memo-empty">
+        <span>📝</span>
+        <span>まだ追記なし。投稿が増えたら、ここに補足メモをひとつずつ足していきます。</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <section class="section" id="follow">
+    <div class="section-kicker">Follow — 03</div>
+    <div class="section-head">
+      <div class="badge">絆</div>
+      <h2>フォローしてね</h2>
+    </div>
+    <a class="follow-card" href="https://www.instagram.com/mayu_money55/">
+      <div class="follow-icon">IG</div>
+      <div class="follow-text">
+        <strong>Instagram</strong>
+        <span>@mayu_money55</span>
+      </div>
+    </a>
+  </section>
+
+  <footer>© まゆのお得クリップ</footer>
+</div>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var code = btn.getAttribute('data-copy');
+      function marked(){
+        var prev = btn.textContent;
+        btn.textContent = 'コピーしたよ';
+        btn.setAttribute('data-copied','1');
+        setTimeout(function(){
+          btn.textContent = prev === 'コピーしたよ' ? 'コピー' : prev;
+          btn.removeAttribute('data-copied');
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(marked).catch(function(){
+          selectFallback();
+        });
+      } else {
+        selectFallback();
+      }
+      function selectFallback(){
+        var el = btn.previousElementSibling;
+        if (!el) return;
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        marked();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
