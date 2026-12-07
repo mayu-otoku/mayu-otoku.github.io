@@ -2,6 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5LB9S4EJPQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5LB9S4EJPQ');
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>まゆのお得クリップ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -360,9 +367,9 @@
       <div class="code-row">
         <span class="code-label">招待コード</span>
         <span class="code-value" data-code="ym33A129">ym33A129</span>
-        <button class="copy-btn" type="button" data-copy="ym33A129">コピー</button>
+        <button class="copy-btn" type="button" data-copy="ym33A129" data-track="copy_moppy">コピー</button>
       </div>
-      <a class="cta" href="https://pc.moppy.jp/entry/invite.php?invite=ym33A129&amp;openExternalBrowser=1">登録はこちら →</a>
+      <a class="cta" data-track="click_moppy" href="https://pc.moppy.jp/entry/invite.php?invite=ym33A129&amp;openExternalBrowser=1">登録はこちら →</a>
     </article>
 
     <article class="card">
@@ -374,9 +381,9 @@
       <div class="code-row">
         <span class="code-label">招待コード</span>
         <span class="code-value" data-code="ygcm2ky">ygcm2ky</span>
-        <button class="copy-btn" type="button" data-copy="ygcm2ky">コピー</button>
+        <button class="copy-btn" type="button" data-copy="ygcm2ky" data-track="copy_airwallet">コピー</button>
       </div>
-      <a class="cta" href="https://coinplus.go.link/jH372">アプリをDL →</a>
+      <a class="cta" data-track="click_airwallet" href="https://coinplus.go.link/jH372">アプリをDL →</a>
     </article>
 
     <article class="card">
@@ -388,9 +395,9 @@
       <div class="code-row">
         <span class="code-label">招待コード</span>
         <span class="code-value" data-code="KAXDHT">KAXDHT</span>
-        <button class="copy-btn" type="button" data-copy="KAXDHT">コピー</button>
+        <button class="copy-btn" type="button" data-copy="KAXDHT" data-track="copy_hafh">コピー</button>
       </div>
-      <a class="cta" href="https://www.hafh.com/invite/KAXDHT?openExternalBrowser=1">登録はこちら →</a>
+      <a class="cta" data-track="click_hafh" href="https://www.hafh.com/invite/KAXDHT?openExternalBrowser=1">登録はこちら →</a>
     </article>
 
     <p class="disclosure">※招待コードで登録すると、私にも特典が入る場合があるよ。特典の条件・金額は変わることがあるので、申し込み前に各公式ページで最新情報を確認してね。</p>
@@ -429,7 +436,7 @@
     .cap-note{font-size:0.74rem;color:var(--ink-soft);margin-top:18px !important;}
     </style>
     <div class="thumbs">
-      <a class="thumb" href="#post-heiyu" aria-label="併給OK！給付型奨学金14選の補足を開く">
+      <a class="thumb" data-track="open_heiyu" href="#post-heiyu" aria-label="併給OK！給付型奨学金14選の補足を開く">
         <img src="images/posts/heiyu-thumb.jpg" alt="併給OK！給付型奨学金14選の補足" loading="lazy">
         <span class="thumb-date">2026-12-06</span>
       </a>
@@ -479,7 +486,7 @@
       <div class="badge">絆</div>
       <h2>フォローしてね</h2>
     </div>
-    <a class="follow-card" href="https://www.instagram.com/mayu_money55/">
+    <a class="follow-card" data-track="click_instagram" href="https://www.instagram.com/mayu_money55/">
       <div class="follow-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5.5"/>
@@ -495,7 +502,10 @@
     </a>
   </section>
 
-  <footer>© まゆのお得クリップ</footer>
+  <footer>
+    <p>当サイトはアクセス解析にGoogleアナリティクスを使用しています。Cookieを使って利用状況を収集しますが、個人を特定するものではありません。<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleによるデータの扱い</a></p>
+    © まゆのお得クリップ
+  </footer>
 </div>
 
 <script>
@@ -529,6 +539,13 @@
         marked();
       }
     });
+  });
+</script>
+
+<script>
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-track]');
+    if (el && window.gtag) gtag('event', el.getAttribute('data-track'));
   });
 </script>
 
