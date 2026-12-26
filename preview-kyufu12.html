@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>まゆのお得クリップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light;box-sizing:border-box;}
+  html{scroll-padding-top:env(safe-area-inset-top,0px);}
+  *{box-sizing:border-box;}
+  img{max-width:100%;}
+
+  /* palette: warm blush cream ground, plum-rose accent, gold-cream tag fill — a softer, rounder cousin of the reference's olive notebook look */
+  /* type: Shippori Mincho (display serif) for headings, Zen Maru Gothic (rounded) for body, Yomogi (handwriting) for hand-noted tags */
+  /* layout: single-column mobile scroll — hero → jump chips → service cards → memo log → follow card, all inside a bordered "notebook page" */
+  :root{
+    --bg:#FBF1E9;
+    --paper:#FFFDF9;
+    --ink:#4A3831;
+    --ink-soft:#8A7468;
+    --accent:#B85C6B;
+    --accent-deep:#934352;
+    --accent-tint:#F3DCD1;
+    --gold:#C79A4B;
+    --gold-tint:#F5E7C8;
+    --line:#E6D3C2;
+    --veil:rgba(255,253,249,0.74);
+    --shadow:0 10px 24px -14px rgba(90,50,40,0.35);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#241C18;
+      --paper:#2E2521;
+      --ink:#F1E4DA;
+      --ink-soft:#C4AC9D;
+      --accent:#E08B96;
+      --accent-deep:#F0AFB6;
+      --accent-tint:#4A2E31;
+      --gold:#E0BD75;
+      --gold-tint:#463A26;
+      --line:#4A3B33;
+      --veil:rgba(46,37,33,0.72);
+      --shadow:0 10px 24px -14px rgba(0,0,0,0.55);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#241C18;
+    --paper:#2E2521;
+    --ink:#F1E4DA;
+    --ink-soft:#C4AC9D;
+    --accent:#E08B96;
+    --accent-deep:#F0AFB6;
+    --accent-tint:#4A2E31;
+    --gold:#E0BD75;
+    --gold-tint:#463A26;
+    --line:#4A3B33;
+    --veil:rgba(46,37,33,0.72);
+    --shadow:0 10px 24px -14px rgba(0,0,0,0.55);
+    color-scheme:dark;
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+    line-height:1.75;
+    padding-inline:16px;
+    padding-block:28px;
+    padding-top:calc(28px + env(safe-area-inset-top,0px));
+    padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));
+  }
+  .wrap{max-width:480px;margin-inline:auto;}
+  h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;text-wrap:balance;margin:0;}
+  a{color:inherit;}
+
+  /* ---- hero ---- */
+  .hero{
+    background:var(--paper) url('images/hero-bg.svg') center/100% 100% no-repeat;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:28px 22px 22px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .avatar{
+    width:84px;height:84px;border-radius:50%;
+    margin:0 auto 14px;
+    background:linear-gradient(160deg,var(--accent-tint),var(--gold-tint));
+    border:2px solid var(--paper);
+    outline:2px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:34px;
+    overflow:hidden;
+  }
+  .avatar img{
+    width:100%;height:100%;object-fit:cover;
+  }
+  .hero-content{
+    background:var(--veil);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
+    border-radius:16px;
+    padding:14px 14px 2px;
+  }
+  .eyebrow{
+    font-family:"Yomogi",cursive;
+    color:var(--accent-deep);
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+  }
+  .hero h1{font-size:1.7rem;font-weight:700;margin:6px 0 2px;}
+  .handle{color:var(--ink-soft);font-size:0.85rem;margin-bottom:14px;}
+  .tagline{
+    font-family:"Yomogi",cursive;
+    font-size:1.05rem;
+    color:var(--accent-deep);
+    margin:0 0 16px;
+  }
+  .stat-list{
+    list-style:none;margin:0 0 16px;padding:0;
+    display:flex;flex-direction:column;gap:8px;
+    text-align:left;
+  }
+  .stat-list li{
+    display:flex;gap:8px;align-items:flex-start;
+    font-size:0.86rem;color:var(--ink);
+  }
+  .stat-list li::before{content:"🌱";flex:none;}
+  .updated{
+    font-size:0.72rem;color:var(--ink-soft);
+    letter-spacing:0.04em;
+  }
+
+  /* ---- jump nav ---- */
+  .jump{
+    display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+    margin:20px 0;
+  }
+  .jump a{
+    text-decoration:none;
+    font-size:0.8rem;
+    padding:7px 16px;
+    border-radius:999px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    color:var(--ink);
+  }
+
+  /* ---- section headers ---- */
+  .section{margin-top:34px;}
+  .section-kicker{
+    font-family:"Yomogi",cursive;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .section-head{
+    display:flex;align-items:center;gap:10px;margin:2px 0 14px;
+  }
+  .section-head .badge{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--accent-tint);color:var(--accent-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.95rem;flex:none;
+  }
+  .section-head h2{font-size:1.15rem;}
+  .section-desc{
+    font-size:0.82rem;color:var(--ink-soft);
+    margin:0 0 16px;
+  }
+
+  /* ---- service cards ---- */
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+  }
+  .card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .mark{
+    width:38px;height:38px;border-radius:10px;
+    background:var(--gold-tint);color:var(--accent-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Shippori Mincho",serif;font-weight:700;font-size:0.95rem;
+    flex:none;
+    overflow:hidden;
+  }
+  .mark img{width:100%;height:100%;object-fit:contain;padding:4px;}
+  .mark-hafh{background:#6C4FE0;color:#FFFFFF;font-size:0.72rem;}
+  .card-title{font-weight:700;font-size:1rem;}
+  .tag{
+    display:inline-block;
+    font-size:0.68rem;
+    padding:2px 9px;
+    border-radius:999px;
+    background:var(--accent-tint);
+    color:var(--accent-deep);
+    margin-left:6px;
+    vertical-align:middle;
+  }
+  .tag-pr{
+    background:#D98FA2;
+    color:#fff;
+    font-weight:700;
+  }
+  .card p{font-size:0.85rem;margin:0 0 12px;color:var(--ink);}
+  .code-row{
+    display:flex;gap:8px;align-items:center;
+    background:var(--bg);
+    border:1px dashed var(--line);
+    border-radius:10px;
+    padding:9px 12px;
+    margin-bottom:12px;
+  }
+  .code-label{font-size:0.68rem;color:var(--ink-soft);white-space:nowrap;}
+  .code-value{
+    font-family:monospace;font-size:0.95rem;font-weight:700;
+    letter-spacing:0.03em;flex:1;min-width:0;
+    overflow-wrap:anywhere;
+  }
+  .copy-btn{
+    font-size:0.72rem;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:8px;
+    padding:5px 10px;
+    cursor:pointer;
+    flex:none;
+    font-family:inherit;
+  }
+  .copy-btn:active{transform:scale(0.97);}
+  .copy-btn[data-copied="1"]{
+    background:var(--accent);color:#fff;border-color:var(--accent);
+  }
+  .cta{
+    display:block;text-align:center;text-decoration:none;
+    background:#D98FA2;color:#fff;
+    font-weight:700;font-size:0.88rem;
+    padding:11px;border-radius:10px;
+  }
+  .cta:active{background:#C97A8F;}
+
+  /* ---- memo / log section ---- */
+  .memo-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    box-shadow:var(--shadow);
+  }
+  .memo-empty{
+    display:flex;gap:10px;align-items:flex-start;
+    font-size:0.84rem;color:var(--ink-soft);
+  }
+  .memo-empty span:first-child{font-size:1.1rem;}
+
+  /* ---- disclosure ---- */
+  .disclosure{
+    font-size:0.72rem;color:var(--ink-soft);
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    margin-top:16px;
+  }
+
+  /* ---- divider ---- */
+  .divider{
+    display:flex;align-items:center;gap:10px;
+    margin:34px 0 0;
+    color:var(--line);
+  }
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line);}
+  .divider span{
+    width:7px;height:7px;background:var(--gold);
+    transform:rotate(45deg);flex:none;
+  }
+
+  /* ---- follow ---- */
+  .follow-card{
+    display:flex;align-items:center;gap:14px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    text-decoration:none;
+    color:var(--ink);
+    box-shadow:var(--shadow);
+  }
+  .follow-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:linear-gradient(135deg,#F58F2D 0%,#E8453C 45%,#C9227D 100%);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    flex:none;
+  }
+  .follow-icon svg{width:26px;height:26px;display:block;}
+  .follow-chevron{width:18px;height:18px;margin-left:auto;flex:none;color:var(--ink-soft);}
+  .follow-text strong{display:block;font-size:0.95rem;}
+  .follow-text span{font-size:0.78rem;color:var(--ink-soft);}
+
+  footer{
+    text-align:center;
+    font-size:0.7rem;
+    color:var(--ink-soft);
+    margin-top:36px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="avatar"><img src="images/mayu-icon.webp" alt="まゆ"></div>
+    <div class="hero-content">
+      <div class="eyebrow">MAYU'S OTOKU CLIP</div>
+      <h1>まゆのお得クリップ</h1>
+      <div class="handle">@mayu_money55</div>
+      <p class="tagline">お金がないで夢を諦めない🌈</p>
+      <ul class="stat-list">
+        <li>ポイ活だけで40万円越え獲得</li>
+        <li>ポイ活で浮いたお💰をトーシに回す</li>
+        <li>50代・共働きママ。同じ悩みを通ってきた側から発信してます</li>
+      </ul>
+      <div class="updated">最終更新日：2026.12.06</div>
+    </div>
+  </section>
+
+  <nav class="jump">
+    <a href="#otoku">お得サービス</a>
+    <a href="#memo">投稿メモ</a>
+    <a href="#follow">フォロー</a>
+  </nav>
+
+  <section class="section" id="otoku">
+    <div class="section-kicker">Otoku List — 01</div>
+    <div class="section-head">
+      <div class="badge">得</div>
+      <h2>使ってみてよかったサービス</h2>
+    </div>
+    <p class="section-desc">私が実際に登録・愛用してるポイ活アプリだけ集めたよ。招待コード入れると特典もらえるから、よかったら使ってね💪</p>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="mark"><img src="images/moppy-icon.png" alt="モッピー"></div>
+        <div class="card-title">モッピー<span class="tag tag-pr">PR</span><span class="tag">招待コードあり</span></div>
+      </div>
+      <p>ポイ活の定番サイト。貯めたポイントは現金や他社ポイントに交換できるよ。まずはここから始める人が多いかも。</p>
+      <div class="code-row">
+        <span class="code-label">招待コード</span>
+        <span class="code-value" data-code="ym33A129">ym33A129</span>
+        <button class="copy-btn" type="button" data-copy="ym33A129" data-track="copy_moppy">コピー</button>
+      </div>
+      <a class="cta" data-track="click_moppy" href="https://pc.moppy.jp/entry/invite.php?invite=ym33A129&amp;openExternalBrowser=1">登録はこちら →</a>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="mark">air</div>
+        <div class="card-title">エアウォレット<span class="tag tag-pr">PR</span><span class="tag">招待コードあり</span></div>
+      </div>
+      <p>チャージ・支払い・送金・出金が無料でできるアプリ。私も普段使いしてる、財布代わりの一つ。</p>
+      <div class="code-row">
+        <span class="code-label">招待コード</span>
+        <span class="code-value" data-code="ygcm2ky">ygcm2ky</span>
+        <button class="copy-btn" type="button" data-copy="ygcm2ky" data-track="copy_airwallet">コピー</button>
+      </div>
+      <a class="cta" data-track="click_airwallet" href="https://coinplus.go.link/jH372">アプリをDL →</a>
+    </article>
+
+    <article class="card">
+      <div class="card-top">
+        <div class="mark mark-hafh">HafH</div>
+        <div class="card-title">HafH<span class="tag tag-pr">PR</span><span class="tag">招待コードあり</span></div>
+      </div>
+      <p>全国・海外の宿に定額で泊まれる旅のサブスク。旅行好きな私が実際に使ってるお気に入り。</p>
+      <div class="code-row">
+        <span class="code-label">招待コード</span>
+        <span class="code-value" data-code="KAXDHT">KAXDHT</span>
+        <button class="copy-btn" type="button" data-copy="KAXDHT" data-track="copy_hafh">コピー</button>
+      </div>
+      <a class="cta" data-track="click_hafh" href="https://www.hafh.com/invite/KAXDHT?openExternalBrowser=1">登録はこちら →</a>
+    </article>
+
+    <p class="disclosure">※招待コードで登録すると、私にも特典が入る場合があるよ。特典の条件・金額は変わることがあるので、申し込み前に各公式ページで最新情報を確認してね。</p>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <section class="section" id="memo">
+    <div class="section-kicker">Memo — 02</div>
+    <div class="section-head">
+      <div class="badge">補</div>
+      <h2>投稿の補足まとめ</h2>
+    </div>
+    <p class="section-desc">キャプションに書ききれなかった細かい条件・手順は、ここに追記していくよ。サムネをタップしてね。</p>
+    <style>
+    .thumbs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px;-webkit-overflow-scrolling:touch;}
+    .thumb{flex:0 0 56%;max-width:220px;aspect-ratio:4/5;position:relative;display:block;overflow:hidden;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);scroll-snap-align:start;text-decoration:none;background:var(--paper);}
+    .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+    .thumb-date{position:absolute;left:12px;bottom:12px;z-index:1;font-size:0.66rem;font-weight:700;background:var(--accent);color:#fff;padding:2px 9px;border-radius:999px;}
+    .thumb-hint{font-size:0.78rem;color:var(--ink-soft);margin:2px 0 0;}
+    .post-modal{display:none;position:fixed;inset:0;z-index:50;align-items:flex-end;justify-content:center;}
+    .post-modal:target{display:flex;}
+    .modal-bg{position:absolute;inset:0;background:rgba(40,25,22,0.6);}
+    .sheet{position:relative;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;background:var(--paper);border-radius:20px 20px 0 0;padding:14px 18px 32px;box-shadow:0 -10px 30px -10px rgba(0,0,0,0.4);}
+    .modal-close{position:sticky;top:0;display:block;width:max-content;margin:0 0 8px auto;z-index:2;text-decoration:none;font-size:0.8rem;font-weight:700;padding:6px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);}
+    .sheet h3{font-size:1.05rem;margin:0 0 10px;}
+    .cap{font-size:0.86rem;line-height:1.85;}
+    .cap p{margin:0;}
+    .cap-h{font-weight:700;color:var(--accent-deep);margin-top:18px !important;}
+    .memo-item{border-top:1px solid var(--line);padding:10px 0;}
+    .memo-item summary{cursor:pointer;font-size:0.92rem;font-weight:700;line-height:1.5;}
+    .memo-item summary small{display:block;font-weight:400;font-size:0.76rem;color:var(--ink-soft);}
+    .cap-body{margin-top:8px;}
+    .cap-body p+p{margin-top:6px !important;}
+    .cap a{color:var(--accent-deep);}
+    .cap-note{font-size:0.74rem;color:var(--ink-soft);margin-top:18px !important;}
+    </style>
+    <div class="thumbs">
+      <a class="thumb" data-track="open_kyufu12" href="#post-kyufu12" aria-label="1～2月に申し込める給付型奨学金12選の補足を開く">
+        <img src="images/posts/kyufu12-thumb.jpg" alt="1～2月に申し込める給付型奨学金12選の補足" loading="lazy">
+        <span class="thumb-date">2026-12-27</span>
+      </a>
+      <a class="thumb" data-track="open_heiyu" href="#post-heiyu" aria-label="併給OK！給付型奨学金14選の補足を開く">
+        <img src="images/posts/heiyu-thumb.jpg" alt="併給OK！給付型奨学金14選の補足" loading="lazy">
+        <span class="thumb-date">2026-12-06</span>
+      </a>
+    </div>
+    <p class="thumb-hint">👆サムネをタップすると、補足が開くよ。</p>
+    <div class="post-modal" id="post-kyufu12" role="dialog" aria-label="1～2月に申し込める給付型奨学金12選の補足">
+      <a class="modal-bg" href="#memo" aria-label="閉じる"></a>
+      <div class="sheet">
+        <a class="modal-close" href="#memo">✕ 閉じる</a>
+        <h3>1～2月に申し込める給付型奨学金12選の補足（画像の1～12）</h3>
+        <p class="thumb-hint" style="margin:0 0 4px;">2026/12/26時点の公式サイトの情報を基に作成。「予定」の時期や条件は変わる場合があるよ。財団名をタップすると、詳細と公式サイトのリンクが開くよ。</p>
+        <div class="cap">
+<p class="cap-h">【今、募集中の5つ】</p>
+<details class="memo-item"><summary>1．タウ・スカラシップ<small>～1/5</small></summary><div class="cap-body"><p>・年最大200万円が目安、6～8名・1年（最長3年まで延長できる場合も）<br>・25歳未満で、秀でた実績があり、支援が必要な人<br>・一次選考は1月中旬<br>→併給OK。相手の奨学金が併給禁止だと、採用後も取消しの場合があるよ</p><p><a href="https://www.tau.co.jp/csr/scholarship" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>2．明光教育研究所<small>～1/14</small></summary><div class="cap-body"><p>・年10万～80万円（学齢別）、全体で80～90名<br>・2027年4月に小5～大学生相当<br>・ひとり親、保護者の就労が難しい、里親家庭などの条件あり<br>・世帯収入・成績の基準はなし<br>→併給OK</p><p><a href="http://www.meiko-zaidan.jp/program/list" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>3．蔵人記念財団<small>～1/31消印</small></summary><div class="cap-body"><p>・月4万円・12名・1年（審査で延長）<br>・農・畜産・水産・栄養系の大学1年（獣医系は除く）<br>・世帯年収400万円以下が目安<br>・推薦書が必要<br>→併給OK</p><p><a href="https://www.kurodo-foundation.or.jp/recruit/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>4．アフラック小児がん経験者・がん遺児奨学金<small>～2月末日消印</small></summary><div class="cap-body"><p>・月2万円・最短修業年限まで（高専は最長5年）・170名程度（小児がん経験者30、がん遺児140）<br>・2027年4月に高校・高専等に在学予定で、小児がんを18歳未満で発症した人、またはがんで主な生計維持者を亡くした遺児<br>・2025年の世帯収入が上限以下（4人世帯で給与所得者世帯は599万円、それ以外は245万円）<br>・がん遺児は評定平均3.5以上<br>・学校長の推薦書兼成績証明書が必要。本人が郵送で申込（運営はがんの子どもを守る会）<br>→他の奨学金と併用OK</p><p><a href="https://www.ccaj-found.or.jp/support-01/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>5．クマ財団<small>12/1～3/11</small></summary><div class="cap-body"><p>・月10万円×原則1年、50名程度<br>・25歳以下で創作活動をしている学生（高専4年以上～院生など）<br>→併給OK（財団のFAQ）。財団のカリキュラム参加は必須</p><p><a href="https://kuma-foundation.org/scholarship/faq/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<p class="cap-h">【これから受付が始まる7つ】</p>
+<details class="memo-item"><summary>6．本庄国際奨学財団（高校生）<small>1/12～3/31</small></summary><div class="cap-body"><p>・月5万円・15名前後・高2の4月から<br>・国公立の高1・高専1年で、評定4.5以上<br>・世帯収入800万円以下<br>・学校経由で応募（先生がオンラインで入力）<br>→2026年度のFAQでは併給OK。2027年度は募集要項で確認してね</p><p><a href="https://www.hisf.or.jp/scholarship/high-school/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>7．孫正義育英財団<small>1/15～3/2</small></summary><div class="cap-body"><p>・30名程度。支援金は個別に決定（金額は非公表）<br>・応募時に22歳以下。応募資格は5項目あり<br>・説明会は1/25<br>→併給は要確認。応募資格と合わせて公式発表で確認してね</p><p><a href="https://masason-foundation.org/2026/12/22/138394/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>8．キーエンス財団（新1年生）<small>2/1～4/2（予定）</small></summary><div class="cap-body"><p>・月12万円・4年・1,500名程度<br>・2027年4月に4年制大学へ入学する20歳以下<br>・所得制限なし<br>→給付型どうしの併給は不可。貸与型はOK</p><p><a href="https://www.keyence-foundation.or.jp/scholarship01/application/requirements/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>9．キーエンス財団 応援給付金<small>2月開始（予定）</small></summary><div class="cap-body"><p>・30万円（1回）・5,000名程度（2026年度の実績）<br>・大学在学生（新1年生は除く）で23歳以下<br>・2027年度の要項は未公開<br>→併給OK（2026年度の記載）</p><p><a href="https://www.keyence-foundation.or.jp/scholarship02/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>10．似鳥国際奨学財団（高校生）<small>2/17～4/20（予定）</small></summary><div class="cap-body"><p>・月4万円・300名程度（継続を含む）<br>・ひとり親家庭の高校生・高専生<br>・世帯収入400万円以下が目安。成績の制限なし<br>→給付型・貸与型とも併給OK</p><p><a href="https://www.nitori-shougakuzaidan.com/application" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>11．似鳥国際奨学財団（大学生）<small>2/17～4/20（予定）</small></summary><div class="cap-body"><p>・月5～8万円・400名程度（継続を含む）<br>・世帯収入900万円以下、GPA2.8以上が目安（新入生は高3の評定3.8以上）<br>→給付型どうしの併給は不可。貸与型はOK</p><p><a href="https://www.nitori-shougakuzaidan.com/application" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>12．業務スーパー ジャパンドリーム財団（留学向け）<small>1/4～1/25</small></summary><div class="cap-body"><p>・月15万円か20万円＋一時金15万円か25万円・年約900名<br>・大学の協定で留学する学部2年以上<br>・GPA2.5以上、語学の基準あり<br>・大学経由で応募。学内の締切は早め<br>→併給は要確認</p><p><a href="https://www.kobebussan.or.jp/support/study_abroad.php" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<p class="cap-h">【併給の確認ポイント】</p>
+<p>✅今の奨学金が併給OKか<br>✅応募先が併給OKか<br>→募集要項の「併給・併用」欄を見てね<br>✅迷ったら学校の奨学金窓口に相談</p>
+<p class="cap-h">⚠️注意点⚠️</p>
+<p>1.相手の奨学金が併給NGなら一緒に受け取れない<br>2.画像の△は、併給の記載がない、または2027年度分が要確認のもの<br>3.キーエンス財団（新1年生）と似鳥国際奨学財団（大学生）は、ほかの給付型と併給できない<br>4.アフラックは、小児がんを経験した人・がんで保護者を亡くした人が対象</p>
+<p class="cap-h">🚨ここ重要🚨</p>
+<p>「予定」の日程や条件は変わる場合があるよ<br>タウ・スカラシップは1/5まで、明光教育研究所は1/14まで。年末年始をはさむから、早めに動いてね<br>応募前に公式の募集要項で確認してね</p>
+<p class="cap-note">※2026/12/26時点の公式サイトの情報を基に作成</p>
+</div>
+      </div>
+    </div>
+    <div class="post-modal" id="post-heiyu" role="dialog" aria-label="併給OK！給付型奨学金14選の補足">
+      <a class="modal-bg" href="#memo" aria-label="閉じる"></a>
+      <div class="sheet">
+        <a class="modal-close" href="#memo">✕ 閉じる</a>
+        <h3>併給OK！給付型奨学金14選の補足（画像の1～14）</h3>
+        <p class="thumb-hint" style="margin:0 0 4px;">2026/12/5時点の公式サイトの情報を基に作成。「前回」「例年」の時期や条件は変わる場合があるよ。財団名をタップすると、詳細と公式サイトのリンクが開くよ。</p>
+        <div class="cap">
+<p class="cap-h">【今、募集中の4つ】</p>
+<details class="memo-item"><summary>1．山田長満奨学会<small>12/15消印</small></summary><div class="cap-body"><p>・月12万円×12か月<br>・15名＋医学部生の別枠3名<br>・首都圏の大学・院生で35歳未満<br>・所得制限はなし<br>→毎月第2金曜の交流会で直接受け取るよ</p><p><a href="https://www.yamada-foundation.or.jp/apply/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>2．タウ・スカラシップ<small>12/4～1/5</small></summary><div class="cap-body"><p>・年最大200万円が目安、6～8名<br>・25歳未満で秀でた実績があり、支援が必要な人<br>・最長3年まで延長できる場合も<br>→相手の奨学金が併給禁止だと、採用後も取消しの場合があるよ</p><p><a href="https://www.tau.co.jp/csr/scholarship" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>3．明光教育研究所<small>11/24～1/14</small></summary><div class="cap-body"><p>・大学生等は年最大80万円<br>・全体で80～90名<br>・小5～大学生相当（院生は対象外）<br>・ひとり親、保護者の就労が難しい、里親家庭などの条件あり<br>・世帯収入の基準はなし</p><p><a href="http://www.meiko-zaidan.jp/program/list" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>4．クマ財団<small>～3/11</small></summary><div class="cap-body"><p>・月10万円×原則1年、50名程度<br>・25歳以下で創作活動をしている学生（高専4年以上～院生など）<br>→財団のカリキュラム参加は必須</p><p><a href="https://kuma-foundation.org/scholarship/faq/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<p class="cap-h">【次に狙いたい6つ】</p>
+<details class="memo-item"><summary>5．本庄国際奨学財団（高校生）<small>1月中旬～3/31</small></summary><div class="cap-body"><p>・月5万円・15名<br>・国公立の高1・高専1年で、評定4.5以上<br>・世帯収入は概ね800万円以下、または社会的養護<br>・高2から高校卒業まで（国公立大へ進学なら大学卒業まで）<br>→他の奨学金と重複して受け取れるよ<br>→開始日がページと要項で1/12と1/13の違いあり</p><p><a href="https://www.hisf.or.jp/scholarship/high-school/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>6．三菱UFJ信託奨学財団<small>例年3月中旬～5月下旬</small></summary><div class="cap-body"><p>・大学生は月7万円、大学院生は月9万円<br>・指定大学の学部2年以上・大学院生（大学の推薦が必要）<br>・父母の年収合計1,000万円未満<br>→併給は可能。相手の団体にも確認してね</p><p><a href="https://www.scholarship.or.jp/program/contents/application.html" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>7．G-7奨学財団<small>前回4/1～4/20</small></summary><div class="cap-body"><p>・年の上限120万円・110件程度（毎年続けて申請できる）<br>・大学生・大学院生で、成績の基準あり<br>・所得額の基準表あり<br>→併用・併願OK。支給額を調整する場合あり</p><p><a href="https://g-7foundation.or.jp/syougaku.html" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>8．Sky大浦ICT奨学財団<small>前回5/1～6/30</small></summary><div class="cap-body"><p>・年200万円・最短修学年限・約30名<br>・指定12大学でICT分野を志望する30歳以下<br>・家族の所得合計800万円以下<br>→他の奨学金を受けていてもOK。相手が認めない場合あり</p><p><a href="https://www.sky-foundation.or.jp/scholarship/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>9．新日本奨学会<small>例年4月下旬ごろ提出</small></summary><div class="cap-body"><p>・学部は月5万円、修士は月6.5万円（支給期間は要確認）<br>・指定9大学の学部3・4年と修士<br>→他団体の給付型・貸与型を受ける場合もOK</p><p><a href="https://shinnihon-shougakukai.or.jp/?page_id=18" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>10．地域育成財団<small>前回6/30締切</small></summary><div class="cap-body"><p>・月5万円（年60万円）・最長6年・50名程度<br>・短大・専修学校・大学・大学院で、地域活動の経験や意欲のある人<br>・所得制限なし（選考基準の一つ）<br>→自治体・国（JASSO）・他団体との併願と併給OK</p><p><a href="https://chiiki-ikusei.com/scheduled" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<p class="cap-h">【2027年度分は締切（次回チェック用）】</p>
+<details class="memo-item"><summary>11．DAISO財団<small>前回8/15～10/15</small></summary><div class="cap-body"><p>・月5万円・最長4年・約55名<br>・2027年4月に4年制大学へ入学する人<br>・所得制限なし（支援の必要性は選考で考慮）<br>→国の給付型（JASSO）を含む他の奨学金と併用OK</p><p><a href="https://daiso-zaidan.or.jp/recruiting/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>12．コカ・コーラ教育・環境財団<small>前回9/1～10/31</small></summary><div class="cap-body"><p>・月2万円・最短修業年限・20人<br>・新大学1年生（高3で応募）で、支援が必要な人<br>→他の奨学金と併用OK<br>→併用できない奨学金を理由に辞退すると返還になる場合あり</p><p><a href="https://www.cocacola-zaidan.jp/edu-support/scholarship01.html" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>13．電通育英会<small>前回6/30締切</small></summary><div class="cap-body"><p>・月8万円・最長4年＋入学一時金30万円・100名程度<br>・対象の国公立高校の3年生で、指定大学へ進学する人（評定4.0以上）<br>・住民税の課税所得350万円未満相当<br>→国の奨学金（JASSOの給付・貸与）はOK。他の給付型はほとんど不可</p><p><a href="https://www.dentsu-ikueikai.or.jp/scholarship/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<details class="memo-item"><summary>14．Z会奨学金<small>前回5/31締切</small></summary><div class="cap-body"><p>・月12万円・4年・3名<br>・指定15大学を目指す高校3年生（評定4.5以上）<br>・給与の世帯は年収600万円未満。ほかに資産の条件あり<br>→国の給付型（JASSO）はOK。他の奨学金は併願OK・一緒の受け取りは不可</p><p><a href="https://www.zkai.co.jp/home/scholarship/" target="_blank" rel="noopener">→公式サイトはこちら</a></p></div></details>
+<p class="cap-h">【併給の確認ポイント】</p>
+<p>✅今の奨学金が併給OKか<br>✅応募先が併給OKか<br>→募集要項の「併給・併用」欄を見てね<br>✅迷ったら学校の奨学金窓口に相談</p>
+<p class="cap-h">⚠️注意点⚠️</p>
+<p>1.相手の奨学金が併給NGなら一緒に受け取れない<br>2.画像の△は、国の給付型（JASSO）と併給できるか名指しがないもの<br>3.キーエンス財団と似鳥国際奨学財団は、国の給付型と併給できない</p>
+<p class="cap-h">🚨ここ重要🚨</p>
+<p>「前回」「例年」の日程や条件は変わる場合があるよ<br>今の高2の子がいる家庭は、来年の春～秋に⑤～⑭の募集を確認してね<br>山田長満奨学会の締切は12/15の消印まで。応募したい人は早めに書類を準備してね<br>応募前に公式の募集要項で確認してね</p>
+<p class="cap-note">※2026/12/5時点の公式サイトの情報を基に作成</p>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><span></span></div>
+
+  <section class="section" id="follow">
+    <div class="section-kicker">Follow — 03</div>
+    <div class="section-head">
+      <div class="badge">絆</div>
+      <h2>フォローしてね</h2>
+    </div>
+    <a class="follow-card" data-track="click_instagram" href="https://www.instagram.com/mayu_money55/">
+      <div class="follow-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5.5"/>
+          <circle cx="12" cy="12" r="4.2"/>
+          <circle cx="17.4" cy="6.6" r="0.6" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="follow-text">
+        <strong>Instagram</strong>
+        <span>@mayu_money55</span>
+      </div>
+      <svg class="follow-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </section>
+
+  <footer>
+    <p>当サイトはアクセス解析にGoogleアナリティクスを使用しています。Cookieを使って利用状況を収集しますが、個人を特定するものではありません。<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Googleによるデータの扱い</a></p>
+    © まゆのお得クリップ
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var code = btn.getAttribute('data-copy');
+      function marked(){
+        var prev = btn.textContent;
+        btn.textContent = 'コピーしたよ';
+        btn.setAttribute('data-copied','1');
+        setTimeout(function(){
+          btn.textContent = prev === 'コピーしたよ' ? 'コピー' : prev;
+          btn.removeAttribute('data-copied');
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(marked).catch(function(){
+          selectFallback();
+        });
+      } else {
+        selectFallback();
+      }
+      function selectFallback(){
+        var el = btn.previousElementSibling;
+        if (!el) return;
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        marked();
+      }
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-track]');
+    if (el && window.gtag) gtag('event', el.getAttribute('data-track'));
+  });
+</script>
+
+</body>
+</html>
