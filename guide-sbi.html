@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5LB9S4EJPQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5LB9S4EJPQ');
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SBI証券の口座開設ガイド｜まゆのお得クリップ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  :root{
+    --bg:#FBF1E9;
+    --paper:#FFFDF9;
+    --ink:#4A3831;
+    --ink-soft:#8A7468;
+    --accent:#B85C6B;
+    --accent-deep:#934352;
+    --accent-tint:#F3DCD1;
+    --pink:#D98FA2;
+    --gold:#C79A4B;
+    --gold-tint:#F5E7C8;
+    --line:#E6D3C2;
+    --shadow:0 10px 24px -14px rgba(90,50,40,0.35);
+    color-scheme:light;
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+    line-height:1.8;
+    padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px));
+  }
+  .wrap{max-width:480px;margin-inline:auto;}
+  h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;margin:0;text-wrap:balance;}
+  a{color:var(--accent-deep);}
+  p{margin:0 0 10px;}
+
+  /* ---- cover ---- */
+  .cover{
+    background:var(--paper) url('images/hero-bg.svg') center/100% 100% no-repeat;
+    border:1px solid var(--line);border-radius:20px;
+    padding:26px 20px 22px;text-align:center;box-shadow:var(--shadow);
+  }
+  .cover-inner{background:rgba(255,253,249,0.8);border-radius:16px;padding:16px 14px 14px;}
+  .avatar{width:78px;height:78px;border-radius:50%;overflow:hidden;margin:0 auto 10px;border:2px solid var(--paper);outline:2px solid var(--accent);}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+  .ver{display:inline-block;font-size:0.72rem;font-weight:700;background:var(--accent-deep);color:#fff;border-radius:999px;padding:2px 12px;margin-bottom:8px;}
+  .cover h1{font-size:1.75rem;line-height:1.35;}
+  .cover h1 small{display:block;font-size:1rem;color:var(--accent-deep);}
+  .hand{font-family:"Yomogi",cursive;color:var(--accent-deep);}
+  .cover .hand{font-size:1.05rem;margin:10px 0 0;}
+
+  /* ---- jump ---- */
+  .jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px;}
+  .jump a{text-decoration:none;font-size:0.78rem;padding:6px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);}
+
+  /* ---- slide cards ---- */
+  .slide{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:18px;box-shadow:var(--shadow);}
+  .kicker{font-family:"Yomogi",cursive;font-size:0.8rem;letter-spacing:0.1em;color:var(--gold);}
+  .slide h2{font-size:1.25rem;color:var(--ink);margin:2px 0 12px;}
+  .step-label{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:0.8rem;color:#fff;background:var(--accent-deep);border-radius:8px;padding:2px 10px;margin-right:6px;vertical-align:3px;}
+  .slide h3{font-size:1.02rem;color:var(--accent-deep);margin:20px 0 8px;padding-left:10px;border-left:4px solid var(--pink);}
+  .checks{list-style:none;margin:0 0 12px;padding:0;}
+  .checks li{padding-left:1.6em;text-indent:-1.6em;margin-bottom:4px;}
+  .checks li::before{content:"✅";margin-right:0.35em;}
+  .note{font-size:0.8rem;color:var(--ink-soft);}
+  .box{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:0.9rem;}
+  .box-important{background:var(--accent-tint);border:1px solid #E7B9AE;}
+  .box-warn{background:var(--gold-tint);border:1px solid #E5CF9F;}
+  .box-title{font-weight:700;color:var(--accent-deep);display:block;margin-bottom:4px;}
+  .box ol{margin:0;padding-left:1.3em;}
+  .pick{display:inline-block;font-family:"Yomogi",cursive;font-size:0.92rem;color:#fff;background:var(--pink);border-radius:999px;padding:0 12px;margin:2px 0 8px;}
+
+  /* ---- phone mock (drawn, not a real screen) ---- */
+  .phone{width:232px;margin:14px auto 6px;border:7px solid #5B4A44;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 12px 22px -12px rgba(60,40,30,0.5);font-size:0.74rem;line-height:1.55;color:#3d3d3d;position:relative;}
+  .ph-notch{width:70px;height:14px;background:#5B4A44;border-radius:0 0 10px 10px;margin:0 auto;}
+  .ph-head{background:#6F7D8C;color:#fff;text-align:center;font-weight:700;font-size:0.82rem;padding:8px 6px 9px;}
+  .ph-dots{display:flex;justify-content:center;gap:6px;margin-bottom:4px;}
+  .ph-dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid #fff;display:block;}
+  .ph-dots i.on{background:#fff;}
+  .ph-body{padding:12px 12px 14px;min-height:250px;}
+  .ph-label{font-weight:700;font-size:0.76rem;margin:8px 0 3px;}
+  .ph-field{border:1px solid #cfcfcf;border-radius:6px;background:#FFFBEA;padding:6px 8px;color:#9a9a9a;}
+  .ph-btn{margin:14px auto 0;width:86%;text-align:center;border-radius:8px;background:#6F7D8C;color:#fff;font-weight:700;padding:8px 0;position:relative;}
+  .ph-btn.sub{background:#fff;color:#6F7D8C;border:1.5px solid #6F7D8C;}
+  .ph-opt{border:1px solid #d6d6d6;border-radius:8px;padding:6px 8px;margin-top:6px;display:flex;gap:6px;align-items:center;}
+  .ph-opt .rb{width:12px;height:12px;border-radius:50%;border:1.5px solid #8a8a8a;flex:none;}
+  .ph-opt.on{border-color:var(--accent);background:#FDF1F3;}
+  .ph-opt.on .rb{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 45%,transparent 50%);}
+  .ph-code{display:flex;gap:5px;justify-content:center;margin-top:6px;}
+  .ph-code span{width:24px;height:30px;border:1px solid #cfcfcf;border-radius:5px;background:#FFFBEA;}
+  .ph-id{background:#F4F4F4;border-radius:6px;padding:6px 8px;margin-top:4px;font-family:monospace;color:#555;}
+  .ph-scan{text-align:center;padding-top:20px;}
+  .ph-scan .card-ic{width:70px;height:46px;border-radius:6px;border:2px solid #6F7D8C;margin:12px auto;position:relative;background:#EEF2F6;}
+  .ph-scan .card-ic::after{content:"";position:absolute;left:8px;top:9px;width:16px;height:20px;border-radius:3px;background:#C5CFDA;}
+  .tap{position:absolute;right:-6px;bottom:-26px;font-family:"Yomogi",cursive;font-size:0.82rem;font-weight:400;color:var(--accent-deep);background:#fff;border:1.5px solid var(--pink);border-radius:999px;padding:0 8px;white-space:nowrap;}
+  .tap::before{content:"👆";margin-right:2px;}
+  .ph-caption{text-align:center;font-size:0.72rem;color:var(--ink-soft);margin:22px 0 4px;}
+  .hl{background:linear-gradient(transparent 60%,#F8D3DC 60%);font-weight:700;}
+  .arrow{text-align:center;color:var(--pink);font-size:1.2rem;line-height:1;margin:2px 0;}
+
+  /* ---- table ---- */
+  .tbl{width:100%;border-collapse:collapse;font-size:0.78rem;margin:10px 0;}
+  .tbl th{background:var(--accent-deep);color:#fff;font-weight:700;padding:6px 5px;white-space:nowrap;}
+  .tbl td{border-bottom:1px solid var(--line);padding:7px 5px;vertical-align:top;}
+  .tbl tr.rec td{background:#FDF1F3;}
+
+  /* ---- Q&A ---- */
+  .qa{border-top:1px solid var(--line);padding:10px 0;}
+  .qa summary{cursor:pointer;font-weight:700;color:var(--ink);}
+  .qa summary::before{content:"Q.";color:var(--accent);margin-right:4px;}
+  .qa div{margin-top:6px;font-size:0.9rem;}
+
+  /* ---- todo ---- */
+  .todo{list-style:none;padding:0;margin:0;}
+  .todo label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer;}
+  .todo input{margin-top:6px;accent-color:var(--accent);width:18px;height:18px;flex:none;}
+
+  .follow-card{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);margin-top:14px;}
+  .follow-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#F58F2D 0%,#E8453C 45%,#C9227D 100%);display:flex;align-items:center;justify-content:center;flex:none;}
+  .follow-icon svg{width:24px;height:24px;}
+  .follow-text strong{display:block;}
+  .follow-text span{font-size:0.78rem;color:var(--ink-soft);}
+  .back{display:block;text-align:center;margin-top:18px;font-size:0.82rem;}
+  footer{text-align:center;font-size:0.7rem;color:var(--ink-soft);margin-top:28px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 表紙 -->
+  <section class="cover">
+    <div class="cover-inner">
+      <div class="avatar"><img src="images/mayu-icon.webp" alt="まゆ"></div>
+      <span class="ver">2026年12月版</span>
+      <h1><small>スマホでできる</small>SBI証券<br>口座開設ガイド</h1>
+      <p class="hand">見ながら一緒に進めてね🌱</p>
+    </div>
+  </section>
+
+  <nav class="jump" aria-label="もくじ">
+    <a href="#prepare">準備するもの</a>
+    <a href="#step1">STEP1</a>
+    <a href="#step2">STEP2</a>
+    <a href="#step3">STEP3</a>
+    <a href="#step4">STEP4</a>
+    <a href="#after">開設後</a>
+    <a href="#qa">Q&amp;A</a>
+  </nav>
+
+  <!-- はじめに -->
+  <section class="slide">
+    <div class="kicker">Hello</div>
+    <h2>はじめに</h2>
+    <p>いつも見てくれてありがとう✨</p>
+    <p>SBI証券の口座開設のやり方を、画面のイメージ付きで紹介するね☺️</p>
+    <p>マイナンバーカードとスマホがあれば、<span class="hl">申込はスマホだけで完結</span>。早ければ<span class="hl">翌営業日から取引</span>できるよ。</p>
+    <p class="note">わからないことがあったら、コメントやDMで気軽に聞いてね🫶</p>
+  </section>
+
+  <!-- NISA -->
+  <section class="slide">
+    <div class="kicker">About NISA</div>
+    <h2>まず、NISAって？</h2>
+    <p>ふつうの口座で投資すると、売って出た利益や配当には<span class="hl">約20％の税金</span>がかかるよ。</p>
+    <p>でも、<span class="hl">NISA口座なら、利益や配当に税金がかからない</span>の✨</p>
+    <p>だから、口座開設のときは<span class="hl">NISA口座も一緒に申し込む</span>のがおすすめだよ☝️</p>
+    <p class="note">※正確には20.315％（所得税・復興特別所得税・住民税）</p>
+  </section>
+
+  <!-- 準備 -->
+  <section class="slide" id="prepare">
+    <div class="kicker">Before you start</div>
+    <h2>準備するもの</h2>
+    <ul class="checks">
+      <li>マイナンバーカード（暗証番号の数字4桁も）</li>
+      <li>カードを読み取れるスマホ（NFC対応）</li>
+      <li>メールアドレス</li>
+      <li>銀行口座（出金先として登録するよ）</li>
+      <li>勤務先の情報（会社名や所在地など）</li>
+    </ul>
+    <p>マイナンバーカードがない人は、通知カード（またはマイナンバーが書かれた住民票）＋本人確認書類でも申し込めるよ😊</p>
+    <p class="note">本人確認書類：運転免許証、運転経歴証明書、日本国パスポート、住民票の写し、健康保険資格確認書、印鑑証明書など</p>
+    <div class="box box-warn">
+      <span class="box-title">⚠️使えないもの⚠️</span>
+      <ol>
+        <li>健康保険証</li>
+        <li>学生証</li>
+        <li>2020年2月以降に発行されたパスポート（住所を書く欄がないため）</li>
+      </ol>
+      <p class="note" style="margin:6px 0 0;">※健康保険資格確認書は、今の住所が書いてある紙のもの（カード型・はがき型・A4）だけOK。Web交付は使えないよ</p>
+    </div>
+  </section>
+
+  <!-- 決めること -->
+  <section class="slide">
+    <div class="kicker">Decide first</div>
+    <h2>申込前に決めておくこと</h2>
+    <p>途中で迷わないように、先に決めておくとスムーズだよ☝️迷ったら<span class="hl">ピンクの選び方</span>でOK！</p>
+    <table class="tbl">
+      <tr><th>項目</th><th>おすすめ</th></tr>
+      <tr class="rec"><td>口座の種類</td><td><b>特定口座（源泉徴収あり）</b><br>税金の計算と支払いを証券会社がしてくれるから、原則として確定申告がいらないよ</td></tr>
+      <tr class="rec"><td>NISA口座</td><td><b>同時に申し込む</b><br>証券口座ができてから約2営業日で仮開設されるよ</td></tr>
+      <tr class="rec"><td>開設の方法</td><td><b>ネットで口座開設</b><br>郵送より早くて、進み具合を画面で見られるよ</td></tr>
+      <tr><td>ポイント</td><td>ふだん貯めているポイントを選ぶ<br>Vポイント・Pontaポイント・dポイント・JALのマイル・PayPayポイント</td></tr>
+    </table>
+    <div class="box box-important">
+      <span class="box-title">🚨ここ重要🚨</span>
+      NISA口座はひとり1つだけ。ほかの金融機関でNISA口座を持っている人は、先に金融機関の変更手続きが必要だよ💦<br>
+      そのまま申し込むとSBI証券のNISAが無効になって、NISAで買ったつもりの分にも税金がかかるから気をつけてね
+    </div>
+  </section>
+
+  <!-- STEP1 -->
+  <section class="slide" id="step1">
+    <div class="kicker">STEP 1</div>
+    <h2><span class="step-label">STEP1</span>口座開設を申し込む</h2>
+
+    <h3>①メールアドレスを登録</h3>
+    <p>SBI証券の公式サイトで「口座開設」をタップ。メールアドレスを入力して「次へ」をタップしてね。</p>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-notch"></div>
+      <div class="ph-head"><div class="ph-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>メールアドレスの登録</div>
+      <div class="ph-body">
+        <p style="margin:0;">入力したメールアドレスに、認証コードが届きます</p>
+        <div class="ph-label">メールアドレス</div>
+        <div class="ph-field">mayu@example.com</div>
+        <div class="ph-btn">次へ<span class="tap">タップ</span></div>
+      </div>
+    </div>
+    <p class="ph-caption">※画面はまゆが描いたイメージ。実際の画面とは違う場合があるよ</p>
+
+    <h3>②認証コードを入力</h3>
+    <p>届いたメールに書いてある認証コードを入力するよ📩</p>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-notch"></div>
+      <div class="ph-head"><div class="ph-dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>認証コードの入力</div>
+      <div class="ph-body">
+        <p style="margin:0;">メールに記載の認証コードを入力してください</p>
+        <div class="ph-code"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="ph-btn">次へ<span class="tap">タップ</span></div>
+      </div>
+    </div>
+
+    <h3>③お客さま情報を入力</h3>
+    <p>名前・住所・電話番号などを入力して、口座の種類を選ぶよ。</p>
+    <span class="pick">特定口座（源泉徴収あり）＋NISAがおすすめ</span>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-notch"></div>
+      <div class="ph-head"><div class="ph-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>お客さま情報の入力</div>
+      <div class="ph-body">
+        <div class="ph-label" style="margin-top:0;">お名前・ご住所など</div>
+        <div class="ph-field">（入力欄）</div>
+        <div class="ph-label">口座の種類</div>
+        <div class="ph-opt on"><span class="rb"></span>特定口座（源泉徴収あり）</div>
+        <div class="ph-opt"><span class="rb"></span>特定口座（源泉徴収なし）</div>
+        <div class="ph-opt"><span class="rb"></span>一般口座</div>
+        <div class="ph-label">NISA口座</div>
+        <div class="ph-opt on"><span class="rb"></span>申し込む</div>
+      </div>
+    </div>
+
+    <h3>④規約を確認して「ネットで口座開設」を選ぶ</h3>
+    <p>規約を読んで同意したら、口座開設の方法を選ぶよ。</p>
+    <span class="pick">「ネットで口座開設」を選ぶ</span>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-notch"></div>
+      <div class="ph-head"><div class="ph-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>口座開設方法の選択</div>
+      <div class="ph-body">
+        <div class="ph-opt on"><span class="rb"></span>ネットで口座開設</div>
+        <div class="ph-opt"><span class="rb"></span>郵送で口座開設</div>
+        <div class="ph-btn">次へ<span class="tap">タップ</span></div>
+      </div>
+    </div>
+
+    <h3>⑤ユーザーネームとログインパスワードを保存</h3>
+    <p>申込が終わると、ユーザーネームとログインパスワードが表示されるよ。</p>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-notch"></div>
+      <div class="ph-head"><div class="ph-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>お申込完了</div>
+      <div class="ph-body">
+        <div class="ph-label" style="margin-top:0;">ユーザーネーム</div>
+        <div class="ph-id">abc12345</div>
+        <div class="ph-label">ログインパスワード</div>
+        <div class="ph-id">••••••••</div>
+        <p style="margin:12px 0 0;font-size:0.7rem;">次の手続きで使います。必ず控えてください</p>
+      </div>
+    </div>
+    <div class="box box-important">
+      <span class="box-title">🚨ここ重要🚨</span>
+      申込完了の画面でしか見られないから、<b>必ずスクショ</b>しておいてね📸
+    </div>
+  </section>
+
+  <!-- STEP2 -->
+  <section class="slide" id="step2">
+    <div class="kicker">STEP 2</div>
+    <h2><span class="step-label">STEP2</span>本人確認書類を出す</h2>
+    <p>STEP1のユーザーネームとログインパスワードでログインして、「口座開設状況」から出し方を選ぶよ。</p>
+    <span class="pick">いちばん早いのはアプリで読み取り</span>
+
+    <h3>マイナンバーカードをアプリで読み取る流れ</h3>
+    <ul class="checks">
+      <li>SBI証券のアプリ（SBI証券スマートアプリ）を入れる</li>
+      <li>アプリでマイナンバーカードの暗証番号（数字4桁）を入力</li>
+      <li>スマホにマイナンバーカードをかざす</li>
+    </ul>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-notch"></div>
+      <div class="ph-head">マイナンバーカードの読み取り</div>
+      <div class="ph-body ph-scan">
+        <p style="margin:0;font-size:0.86rem;color:#777;">スキャンの準備ができました</p>
+        <div class="card-ic"></div>
+        <p style="margin:0;">読み取りが終わるまで<br>カードを動かさないでね</p>
+      </div>
+    </div>
+    <p class="ph-caption">※画面はまゆが描いたイメージ。実際の画面とは違う場合があるよ</p>
+    <div class="arrow">▼</div>
+    <ul class="checks">
+      <li>読み取れたら「アプリを閉じる」で元の画面に戻る</li>
+      <li>「本人確認が完了しました」をタップ</li>
+    </ul>
+    <p class="note">※パソコンで申し込んだ人は、画面の二次元コードをスマホで読み取ってアプリに進むよ</p>
+
+    <h3>ほかの出し方</h3>
+    <table class="tbl">
+      <tr><th>出し方</th><th>郵送物</th><th>取引できるまで</th></tr>
+      <tr class="rec"><td>アプリでマイナンバーカードを読み取る</td><td>なし</td><td>最短翌営業日</td></tr>
+      <tr><td>マイナンバーカードを撮影して出す</td><td>なし</td><td>最短翌営業日</td></tr>
+      <tr><td>書類と自分の顔を撮影する（または銀行照会）</td><td>なし</td><td>公式に記載なし</td></tr>
+      <tr><td>書類の画像をアップロード</td><td>あり</td><td>郵送物が届いてから</td></tr>
+    </table>
+  </section>
+
+  <!-- STEP3 -->
+  <section class="slide" id="step3">
+    <div class="kicker">STEP 3</div>
+    <h2><span class="step-label">STEP3</span>審査を待って、取引パスワードを受け取る</h2>
+    <p>審査の結果は、メールと「口座開設状況」の画面でお知らせがくるよ📩</p>
+    <p>取引パスワードは「<b>メールで受け取る</b>」を選ぶと、届いたURLから自分で決められるよ。</p>
+    <p class="note">※「郵送で受け取る」を選ぶと、簡易書留（転送不要）で届くよ</p>
+  </section>
+
+  <!-- STEP4 -->
+  <section class="slide" id="step4">
+    <div class="kicker">STEP 4</div>
+    <h2><span class="step-label">STEP4</span>初期設定をする</h2>
+    <p>ログインして「初期設定する」から、画面の案内どおりに入力するよ。</p>
+    <ul class="checks">
+      <li>勤務先</li>
+      <li>出金先の銀行口座</li>
+    </ul>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-notch"></div>
+      <div class="ph-head">初期設定</div>
+      <div class="ph-body">
+        <div class="ph-label" style="margin-top:0;">勤務先</div>
+        <div class="ph-field">（入力欄）</div>
+        <div class="ph-label">出金先の金融機関</div>
+        <div class="ph-field">（入力欄）</div>
+        <div class="ph-btn">登録する<span class="tap">タップ</span></div>
+      </div>
+    </div>
+    <p class="ph-caption">※画面はまゆが描いたイメージ。実際の画面とは違う場合があるよ</p>
+    <div class="box box-important">
+      <span class="box-title">🎉口座開設の完了🎉</span>
+      初期設定が終わったら、取引できるようになるよ！おつかれさまでした☺️
+    </div>
+  </section>
+
+  <!-- 開設後 -->
+  <section class="slide" id="after">
+    <div class="kicker">After opening</div>
+    <h2>開設後にやること</h2>
+    <p>最初に買う前に、ここだけチェックしておこう☝️</p>
+    <ul class="todo">
+      <li><label><input type="checkbox"><span>ユーザーネーム・ログインパスワード・取引パスワードを安全な場所に保管</span></label></li>
+      <li><label><input type="checkbox"><span>ポイントサービスを選んだ人は、必要ならID連携をする</span></label></li>
+      <li><label><input type="checkbox"><span>証券口座に入金する</span></label></li>
+      <li><label><input type="checkbox"><span>NISA口座が仮開設されているか確認（証券口座ができてから約2営業日）</span></label></li>
+    </ul>
+    <div class="box box-warn">
+      <span class="box-title">⚠️注意点⚠️</span>
+      <ol>
+        <li>証券口座と同時に申し込んだ銀行口座は、初期設定では出金先に選べないよ。銀行口座ができてから変更してね</li>
+        <li>登録した勤務先によっては、一部の取引が制限される場合もあるよ</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Q&A -->
+  <section class="slide" id="qa">
+    <div class="kicker">Q&amp;A</div>
+    <h2>よくあるつまずき</h2>
+    <details class="qa"><summary>マイナンバーカードの暗証番号を忘れちゃった💦</summary><div>アプリでの読み取りはできないよ。マイナンバーカードを撮影して出す方法に切り替えるか、市区町村の窓口で暗証番号を設定しなおしてね。</div></details>
+    <details class="qa"><summary>カードをかざしても読み取れない</summary><div>スマホによって、カードを当てる位置が違うよ。スマホケースを外して、カードを動かさずに数秒待ってみてね。</div></details>
+    <details class="qa"><summary>ユーザーネームとパスワードを控え忘れた！</summary><div>申込完了の画面にしか出ないから、スクショが安心だよ。もしなくしたら、公式サイトの再発行の手続きか、口座開設サポートデスクに聞いてね。</div></details>
+    <details class="qa"><summary>健康保険証しか持ってない…</summary><div>健康保険証は使えないよ💦マイナンバーカードか、運転免許証や住民票の写しなどを用意してね。</div></details>
+    <details class="qa"><summary>子どもの口座も作りたい！</summary><div>「こども口座」は、親のSBI証券の口座が先に必要だよ。親が先に開設して、はじめてのログインと初期設定のあとに続けて申し込めるよ😊</div></details>
+    <details class="qa"><summary>わからないときはどこに聞けばいい？</summary><div>SBI証券の口座開設サポートデスクに電話できるよ☎️<br>固定電話：0120-104-250<br>携帯電話：0570-082-241（有料）<br>受付：平日8:00～17:00（土日の受付は公式サイトで確認してね）<br>まゆにも、コメントやDMで気軽に聞いてね🫶</div></details>
+  </section>
+
+  <!-- さいごに -->
+  <section class="slide">
+    <div class="kicker">Thank you</div>
+    <h2>さいごに</h2>
+    <p>無事に口座開設できたかな？☺️</p>
+    <p>「開設できたよ！」って、DMで教えてくれたらうれしいな📩</p>
+    <p>まずは無理のない少額から、一緒にゆる投資を始めていこうね🌱</p>
+    <p>最後まで読んでくれてありがとう✨</p>
+    <a class="follow-card" data-track="guide_sbi_instagram" href="https://www.instagram.com/mayu_money55/">
+      <div class="follow-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="#fff"/></svg>
+      </div>
+      <div class="follow-text"><strong>Instagram</strong><span>@mayu_money55</span></div>
+    </a>
+    <p class="note" style="margin-top:16px;">
+      ※2026/12/3時点のSBI証券の公式情報を基に作成しています<br>
+      ※画面や使える書類は変わることがあるから、申し込む前に<a href="https://go.sbisec.co.jp/account/sogoflow_01.html" target="_blank" rel="noopener">SBI証券の公式サイト</a>で確認してね<br>
+      ※画面の図はまゆが描いたイメージで、SBI証券の公式の画面ではありません<br>
+      ※投資は元本割れすることもあるよ。無理のない金額で始めてね
+    </p>
+  </section>
+
+  <a class="back" href="./">← まゆのお得クリップに戻る</a>
+  <footer>
+    <p>当サイトはアクセス解析にGoogleアナリティクスを使用しています。Cookieを使って利用状況を収集しますが、個人を特定するものではありません。</p>
+    © まゆのお得クリップ
+  </footer>
+</div>
+<script>
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-track]');
+    if (el && window.gtag) gtag('event', el.getAttribute('data-track'));
+  });
+</script>
+</body>
+</html>
